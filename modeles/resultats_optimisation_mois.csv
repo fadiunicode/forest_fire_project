@@ -1,0 +1,4 @@
+modèle,PR-AUC (CV),ROC-AUC (test),PR-AUC (test),temps fit (s)
+Régression logistique,0.404,0.635,0.336,3.137
+Forêt aléatoire,0.418,0.652,0.359,716.708
+Gradient boosting,0.416,0.653,0.361,24.239

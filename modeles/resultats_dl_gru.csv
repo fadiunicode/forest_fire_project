@@ -1,0 +1,2 @@
+modèle,seuil,ROC-AUC,PR-AUC,précision,rappel,F1,temps total (s)
+GRU,0.564,0.77,0.563,0.492,0.569,0.528,3001.807

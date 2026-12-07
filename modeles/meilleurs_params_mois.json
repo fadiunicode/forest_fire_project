@@ -1,0 +1,17 @@
+{
+  "Régression logistique": {
+    "logisticregression__C": 0.1
+  },
+  "Forêt aléatoire": {
+    "min_samples_leaf": 20,
+    "max_features": "sqrt",
+    "max_depth": 25
+  },
+  "Gradient boosting": {
+    "l2_regularization": 1.6172900811143154,
+    "learning_rate": 0.024474191622376084,
+    "max_iter": 800,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 200
+  }
+}

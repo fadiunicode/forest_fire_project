@@ -172,3 +172,4 @@ if __name__ == "__main__":
     print("   data/wildfire_harmonized_full.csv (avec lat/lon/date)")
     print("   data/wildfire_harmonized.csv (features + cible, prêt pour la modélisation)")
     print("   Figures sauvegardées dans figures/")
+    

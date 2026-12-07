@@ -1,0 +1,4 @@
+modèle,seuil,ROC-AUC,PR-AUC,précision,rappel,F1
+Régression logistique,0.418,0.635,0.336,0.273,0.821,0.41
+Forêt aléatoire,0.384,0.652,0.359,0.28,0.829,0.418
+Gradient boosting,0.409,0.653,0.361,0.276,0.865,0.418

@@ -1,0 +1,20 @@
+# réglages du projet, rien de secret ici donc ce fichier est dans Git
+
+[chemins]
+brut = "data/raw/Wildfire_Dataset.csv"                 # le gros fichier Kaggle, pas dans Git
+echantillon = "data/sample/wildfire_echantillon.csv"   # les 200 premières séquences, dans Git
+sequences = "data/processed/sequences.parquet"         # une ligne par séquence, pas dans Git
+
+[sequences]
+nb_jours = 75                # longueur d'une séquence dans le fichier
+jour_ref = 60                # jour de référence = 1er jour étiqueté Yes (on compte à partir de 0)
+sequences_par_morceau = 20000
+
+[modele]
+part_test = 0.2              # 20 % des mois en test
+part_validation = 0.1        # 10 % des mois du train pour choisir le seuil et le modèle
+graine = 42
+
+[clustering]
+k_min = 2
+k_max = 8

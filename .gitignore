@@ -1,5 +1,26 @@
-data/
-figures/
+# Python
 __pycache__/
 *.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# données : le fichier Kaggle est trop gros pour Git (voir le README)
+# seul l'échantillon data/sample/ est dans le dépôt
+data/raw/
+data/processed/
+data/*.csv
+data/*.npz
+
+# MLflow (base locale et modèles sauvegardés)
+mlflow.db
+mlruns/
+mlartifacts/
+
 *.zip
+.env
+
+# figures produites par le notebook
+figures/

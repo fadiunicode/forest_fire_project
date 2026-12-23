@@ -1,4 +1,4 @@
-# Oral — 10 minutes, 8 slides
+# Présentation Processus Data — Oral de 10 minutes, 8 slides
 
 Répartition possible : Fadila slides 1–4 (4 min 35), Nirina slides 5–8 (5 min 25).
 À adapter à votre aisance. Les durées incluent transitions et démonstration.

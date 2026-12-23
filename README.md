@@ -197,3 +197,46 @@ composition. Précision et PR-AUC dépendent de la prévalence ; la ROC-AUC est 
 Les trois groupes du modèle exporté ont une silhouette de 0,237 et une stabilité entre
 initialisations de 0,987. Leurs numéros n'ont pas de signification ordinale.
 
+## TP6 — Monitoring
+
+```bash
+uv run python -m feux.monitoring          # JSON + rapport Evidently HTML
+uv run python -m feux.monitoring --check  # code 1 si un contrôle bloquant échoue
+```
+
+| Contrôle | Seuil | Bloquant |
+| --- | --- | --- |
+| Qualité de référence et données nouvelles | aucune table vide, valeur manquante, doublon lieu/date ou valeur hors schéma Pandera | oui |
+| ROC-AUC sur les données nouvelles réservées | < 0,60 | oui |
+| Stabilité du clustering réajusté sur la période nouvelle (ARI) | < 0,60 | oui |
+| Plus petit groupe affecté par le modèle exporté | < 2 % | oui |
+| Dérive des 10 entrées du k-means | Wasserstein normalisée > 0,1 | non |
+
+Les seuils sont des **garde-fous pédagogiques heuristiques**, définis avant l'exécution,
+pas des seuils métier validés. `models/reference.parquet` est un échantillon de 5 000
+séquences de l'apprentissage réel du classifieur ; `nouveau.parquet` contient toute la
+période réservée. Les parts des groupes et la distance médiane au centre sont aussi suivies.
+Le réajustement utilisé pour l'ARI **ne remplace jamais** le modèle exporté.
+
+Les comparaisons couvrent des périodes de composition différente : une dérive peut refléter
+la saison ou le plan d'échantillonnage, pas une panne. Le choix explicite de Wasserstein
+(distance croissante = plus de dérive) évite de confondre distance et p-value.
+La surveillance est partielle : les 10 variables climatiques, pas les 46 variables du classifieur.
+
+Le fichier est fixe : pas de contrôle d'âge artificiel à 72 h ni de jours « manquants »
+sur des séquences tirées au hasard. Les dates des modèles sont affichées. Le sujet autorise
+l'absence de rafraîchissement planifié dans ce cas. Une mise en production demanderait une
+source météo vivante et des labels officiels disponibles après les événements.
+
+**Workflow** `.github/workflows/monitoring.yml` : lancement manuel ou après modification des
+modèles/du monitoring ; `--check` rend l'exécution rouge en cas de problème. Le JSON et le
+HTML sont conservés comme artefacts 14 jours, **même si le contrôle échoue** (`if: always()`).
+Le JSON local versionné alimente la démo ; l'artefact Actions contient le rapport recalculé.
+Une exécution rouge demande une analyse, pas un réentraînement automatique.
+Selon les réglages GitHub, l'auteur/les abonnés à l'exécution reçoivent les notifications :
+chaque membre doit activer les notifications Actions du dépôt ; le dépôt seul ne garantit
+pas que tout le groupe reçoit un e-mail. Pour une exploitation collective : routage vers
+une boîte d'équipe ou un canal d'alerte, à configurer avec son accord.
+
+Les réponses au sujet, la correspondance des livrables et la procédure d'incident sont dans
+[`docs/TP5_TP6.md`](docs/TP5_TP6.md). La présentation de 10 minutes est dans `presentation/`.

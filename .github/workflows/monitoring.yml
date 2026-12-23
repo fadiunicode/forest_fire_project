@@ -1,0 +1,33 @@
+name: Monitoring TP6
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'models/**'
+      - 'src/feux/monitoring.py'
+      - '.github/workflows/monitoring.yml'
+  pull_request:
+    paths:
+      - 'models/**'
+      - 'src/feux/monitoring.py'
+      - '.github/workflows/monitoring.yml'
+permissions:
+  contents: read
+jobs:
+  monitoring:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Contrôler les données et les modèles
+        run: uv run python -m feux.monitoring --check
+      - name: Conserver les preuves, même en cas d'alerte
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: monitoring-report
+          path: |
+            reports/monitoring.html
+            reports/monitoring.json
+          retention-days: 14

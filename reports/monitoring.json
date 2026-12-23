@@ -1,0 +1,169 @@
+{
+  "genere_le": "2026-12-23T15:44:24.381579+00:00",
+  "mode": "Fichier fixe : p\u00e9riode >= 2024 r\u00e9serv\u00e9e, jamais vue \u00e0 l'entra\u00eenement.",
+  "seuils": {
+    "roc_auc_min": 0.6,
+    "ari_min": 0.6,
+    "part_min": 0.02,
+    "wasserstein": 0.1
+  },
+  "qualite": {
+    "reference": {
+      "ok": true,
+      "lignes": 5000,
+      "erreur": null
+    },
+    "nouveau": {
+      "ok": true,
+      "lignes": 4855,
+      "erreur": null
+    }
+  },
+  "periodes": {
+    "reference": [
+      "2014-05-02",
+      "2023-09-30"
+    ],
+    "nouveau": [
+      "2024-01-01",
+      "2025-03-29"
+    ]
+  },
+  "modeles": {
+    "classification": {
+      "nom": "ignition-classifieur",
+      "version": 1,
+      "run_id": "f70d403f24754cbc9ee646dad0a4bfb7",
+      "exporte_le": "2026-12-23T15:33:50.514648+00:00",
+      "sklearn": "1.10.0",
+      "params": {
+        "modele": "gradient_boosting",
+        "learning_rate": "0.024",
+        "max_iter": "800",
+        "max_leaf_nodes": "15",
+        "min_samples_leaf": "200",
+        "l2_regularization": "1.6",
+        "class_weight": "balanced",
+        "random_state": "42",
+        "seuil": "0.44945002226018255",
+        "variables": "pr,rmax,rmin,sph,srad,tmmn,tmmx,vs,bi,fm100,fm1000,erc,etr,pet,vpd,rmax_moy7j,rmin_moy7j,sph_moy7j,srad_moy7j,tmmn_moy7j,tmmx_moy7j,vs_moy7j,bi_moy7j,fm100_moy7j,fm1000_moy7j,erc_moy7j,etr_moy7j,pet_moy7j,vpd_moy7j,pr_cumul7j,rmax_moy30j,rmin_moy30j,sph_moy30j,srad_moy30j,tmmn_moy30j,tmmx_moy30j,vs_moy30j,bi_moy30j,fm100_moy30j,fm1000_moy30j,erc_moy30j,etr_moy30j,pet_moy30j,vpd_moy30j,pr_cumul30j,jours_secs_30j",
+        "debut_train": "2014-05-01",
+        "fin_train": "2023-11-01",
+        "debut_test": "2014-03-01",
+        "fin_test": "2023-10-31",
+        "debut_nouveau": "2024-01-01",
+        "nb_variables": "46",
+        "sequences_train": "83441",
+        "sequences_test": "26233",
+        "mois_test": "24",
+        "taux_ignition_test": "0.232"
+      },
+      "metrics": {
+        "pr_auc_validation": 0.3099124799385677,
+        "roc_auc": 0.6659040285876174,
+        "pr_auc": 0.3620511218255728,
+        "precision": 0.2945052359101071,
+        "rappel": 0.8209248934076746,
+        "f1": 0.4334949774852788,
+        "taux_top10": 0.4113610369805566
+      },
+      "limites": "Score sur un jeu \u00e9chantillonn\u00e9, pas une probabilit\u00e9 r\u00e9elle de feu. M\u00e9t\u00e9o du jour de r\u00e9f\u00e9rence incluse : pas une pr\u00e9vision \u00e0 J-1."
+    },
+    "clustering": {
+      "nom": "profils-climatiques",
+      "version": 1,
+      "run_id": "74b83cae4e4948cabfe40769cffbc7c2",
+      "exporte_le": "2026-12-23T15:33:50.570386+00:00",
+      "sklearn": "1.10.0",
+      "params": {
+        "modele": "kmeans",
+        "k": "3",
+        "sequences": "120600",
+        "periode": "2014-03-01 au 2023-11-01",
+        "debut_train": "2014-03-01",
+        "fin_train": "2023-11-01",
+        "debut_nouveau": "2024-01-01"
+      },
+      "metrics": {
+        "silhouette": 0.23687619198210905,
+        "davies_bouldin": 1.421558614923919,
+        "stabilite_ari": 0.9868365073770752,
+        "plus_petit_groupe": 33166.0
+      },
+      "limites": "Score sur un jeu \u00e9chantillonn\u00e9, pas une probabilit\u00e9 r\u00e9elle de feu. M\u00e9t\u00e9o du jour de r\u00e9f\u00e9rence incluse : pas une pr\u00e9vision \u00e0 J-1."
+    }
+  },
+  "derive": {
+    "pr_cumul7j": {
+      "score": 0.11118546568250663,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "pr_cumul30j": {
+      "score": 0.09580757172514172,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "jours_secs_30j": {
+      "score": 0.1931497695318818,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "tmmx": {
+      "score": 0.09831741593199213,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "rmin": {
+      "score": 0.05263399403147095,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "vpd": {
+      "score": 0.0797249611028701,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "vs": {
+      "score": 0.08027093892230638,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "fm100": {
+      "score": 0.026649514243757645,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "fm1000": {
+      "score": 0.05883245698492788,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "erc": {
+      "score": 0.06379984839832624,
+      "seuil": 0.1,
+      "derive": false
+    }
+  },
+  "classification": {
+    "roc_auc": 0.8152687057883095,
+    "pr_auc": 0.9512633266434425,
+    "precision": 0.9450675870002876,
+    "rappel": 0.7916164779571188
+  },
+  "clustering": {
+    "parts_reference": {
+      "0": 0.338,
+      "1": 0.3872,
+      "2": 0.2748
+    },
+    "parts_nouveau": {
+      "0": 0.30916580844490216,
+      "1": 0.36951596292481975,
+      "2": 0.3213182286302781
+    },
+    "stabilite_ari": 0.9033937934240737,
+    "distance_centre_mediane": 2.0476528409874675
+  },
+  "alertes": []
+}

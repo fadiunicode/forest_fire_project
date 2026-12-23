@@ -40,6 +40,8 @@ from feux.decoupage import decouper_par_mois, liste_variables, meilleur_seuil
 logger = logging.getLogger("feux")
 
 TRACKING_URI = f"sqlite:///{(RACINE / 'mlflow.db').as_posix()}"
+DEBUT_NOUVEAU = "2024-01-01"
+FIN_APPRENTISSAGE = "2023-11-02"  # embargo de 60 jours avant les données nouvelles
 NOM_CLASSIFIEUR = "ignition-classifieur"
 NOM_CLUSTERING = "profils-climatiques"
 # MLflow refuse de recharger les types d'objets qu'il ne connaît pas
@@ -174,7 +176,13 @@ def lancer_classification(df: pd.DataFrame, experience: str = "ignition") -> pd.
                 mlflow.log_params({"modele": nom, **reglages})
                 mlflow.log_params(
                     {
-                        "seuil": round(seuil, 3),
+                        "seuil": seuil,
+                        "variables": ",".join(variables),
+                        "debut_train": app["date_ref"].min(),
+                        "fin_train": app["date_ref"].max(),
+                        "debut_test": test["date_ref"].min(),
+                        "fin_test": test["date_ref"].max(),
+                        "debut_nouveau": DEBUT_NOUVEAU,
                         "nb_variables": len(variables),
                         "sequences_train": len(app),
                         "sequences_test": len(test),
@@ -265,6 +273,9 @@ def lancer_clustering(df: pd.DataFrame, experience: str = "profils-climatiques")
                     "k": k,
                     "sequences": len(donnees),
                     "periode": f"{df['date_ref'].min()} au {df['date_ref'].max()}",
+                    "debut_train": df["date_ref"].min(),
+                    "fin_train": df["date_ref"].max(),
+                    "debut_nouveau": DEBUT_NOUVEAU,
                 }
             )
             mlflow.log_metrics(scores)
@@ -324,6 +335,10 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     mlflow.set_tracking_uri(TRACKING_URI)
     df = charger_sequences()
+    df = df[df["date_ref"] < FIN_APPRENTISSAGE].copy()
+    logger.info(
+        "Apprentissage avant %s ; période nouvelle dès %s exclue", FIN_APPRENTISSAGE, DEBUT_NOUVEAU
+    )
 
     if args.tache == "classification":
         resultats = lancer_classification(df)

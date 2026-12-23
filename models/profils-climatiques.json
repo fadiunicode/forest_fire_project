@@ -1,0 +1,23 @@
+{
+  "nom": "profils-climatiques",
+  "version": 1,
+  "run_id": "74b83cae4e4948cabfe40769cffbc7c2",
+  "exporte_le": "2026-12-23T15:33:50.570386+00:00",
+  "sklearn": "1.10.0",
+  "params": {
+    "modele": "kmeans",
+    "k": "3",
+    "sequences": "120600",
+    "periode": "2014-03-01 au 2023-11-01",
+    "debut_train": "2014-03-01",
+    "fin_train": "2023-11-01",
+    "debut_nouveau": "2024-01-01"
+  },
+  "metrics": {
+    "silhouette": 0.23687619198210905,
+    "davies_bouldin": 1.421558614923919,
+    "stabilite_ari": 0.9868365073770752,
+    "plus_petit_groupe": 33166.0
+  },
+  "limites": "Score sur un jeu \u00e9chantillonn\u00e9, pas une probabilit\u00e9 r\u00e9elle de feu. M\u00e9t\u00e9o du jour de r\u00e9f\u00e9rence incluse : pas une pr\u00e9vision \u00e0 J-1."
+}

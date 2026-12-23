@@ -24,3 +24,8 @@ mlartifacts/
 
 # figures produites par le notebook
 figures/
+
+# Rapport Evidently volumineux ; le résumé JSON reste versionné
+reports/monitoring.html
+.codex-build/
+.codex-finalizer/

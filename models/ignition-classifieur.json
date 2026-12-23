@@ -1,0 +1,39 @@
+{
+  "nom": "ignition-classifieur",
+  "version": 1,
+  "run_id": "f70d403f24754cbc9ee646dad0a4bfb7",
+  "exporte_le": "2026-12-23T15:33:50.514648+00:00",
+  "sklearn": "1.10.0",
+  "params": {
+    "modele": "gradient_boosting",
+    "learning_rate": "0.024",
+    "max_iter": "800",
+    "max_leaf_nodes": "15",
+    "min_samples_leaf": "200",
+    "l2_regularization": "1.6",
+    "class_weight": "balanced",
+    "random_state": "42",
+    "seuil": "0.44945002226018255",
+    "variables": "pr,rmax,rmin,sph,srad,tmmn,tmmx,vs,bi,fm100,fm1000,erc,etr,pet,vpd,rmax_moy7j,rmin_moy7j,sph_moy7j,srad_moy7j,tmmn_moy7j,tmmx_moy7j,vs_moy7j,bi_moy7j,fm100_moy7j,fm1000_moy7j,erc_moy7j,etr_moy7j,pet_moy7j,vpd_moy7j,pr_cumul7j,rmax_moy30j,rmin_moy30j,sph_moy30j,srad_moy30j,tmmn_moy30j,tmmx_moy30j,vs_moy30j,bi_moy30j,fm100_moy30j,fm1000_moy30j,erc_moy30j,etr_moy30j,pet_moy30j,vpd_moy30j,pr_cumul30j,jours_secs_30j",
+    "debut_train": "2014-05-01",
+    "fin_train": "2023-11-01",
+    "debut_test": "2014-03-01",
+    "fin_test": "2023-10-31",
+    "debut_nouveau": "2024-01-01",
+    "nb_variables": "46",
+    "sequences_train": "83441",
+    "sequences_test": "26233",
+    "mois_test": "24",
+    "taux_ignition_test": "0.232"
+  },
+  "metrics": {
+    "pr_auc_validation": 0.3099124799385677,
+    "roc_auc": 0.6659040285876174,
+    "pr_auc": 0.3620511218255728,
+    "precision": 0.2945052359101071,
+    "rappel": 0.8209248934076746,
+    "f1": 0.4334949774852788,
+    "taux_top10": 0.4113610369805566
+  },
+  "limites": "Score sur un jeu \u00e9chantillonn\u00e9, pas une probabilit\u00e9 r\u00e9elle de feu. M\u00e9t\u00e9o du jour de r\u00e9f\u00e9rence incluse : pas une pr\u00e9vision \u00e0 J-1."
+}

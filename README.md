@@ -123,3 +123,77 @@ data/processed/          sortie du pipeline (pas dans Git)
 ## Usage de l'IA
 
 Les tâches concernées et les prompts sont détaillés dans le rapport.
+
+## TP5 — Application du projet commun
+
+```bash
+uv sync --locked
+uv run streamlit run app/streamlit_app.py
+```
+
+Ouvrir http://localhost:8501. **Aucun fichier Kaggle ni `mlflow.db` n'est nécessaire** :
+`models/` contient deux modèles exportés du registre, leurs fiches (run, version, dates,
+seuil, métriques, version sklearn) et trois petits jeux Parquet. Ne charger des `.joblib`
+que depuis une source de confiance ; un tel fichier peut exécuter du code. L'application
+n'accepte que des CSV utilisateurs, jamais un modèle téléversé.
+
+Les quatre onglets :
+- **Indicateurs** : filtres par année, effectif, part d'ignitions, température et trois graphiques.
+- **Score d'ignition** : formulaire « et si », seuil réglable, prédictions CSV et téléchargement,
+  fiche du modèle. Les autres variables du scénario restent fixes : ce n'est pas une simulation physique.
+- **Profils météo** : moyennes et tailles des groupes, noms descriptifs, affectation d'une
+  séquence ou d'une nouvelle situation saisie dans un formulaire.
+- **Monitoring** : qualité, dérive, métriques et alertes du dernier rapport versionné.
+
+Le bandeau affiche les **dates d'apprentissage et d'export**, pas une fausse fraîcheur météo :
+il s'agit d'un fichier historique fixe. Les graphiques portent sur **1 500 séquences de test**,
+pas sur toute la population américaine. Les scores ne sont pas des probabilités réelles de feu.
+La météo du jour 60 est incluse : le système n'est pas une prévision à J-1.
+
+![Application](reports/app_indicateurs.png)
+
+### Reconstruire les artefacts (uniquement pour le développement)
+
+Le fichier complet doit être dans `data/raw/Wildfire_Dataset.csv` :
+
+```bash
+uv run python -m feux.pipeline
+uv run python -m feux.train classification
+uv run python -m feux.train clustering
+# Autorisation limitée à la lecture des modèles que l'on vient de créer localement :
+MLFLOW_ALLOW_MODEL_CODE_EXECUTION=true uv run python -m feux.export_models
+uv run python -m feux.monitoring
+```
+
+PowerShell : définir `$env:MLFLOW_ALLOW_MODEL_CODE_EXECUTION='true'` avant l'export, puis
+`Remove-Item Env:MLFLOW_ALLOW_MODEL_CODE_EXECUTION` après. Ne jamais autoriser un registre inconnu.
+L'échantillon de 200 séquences suffit au pipeline et à ses tests, **pas** à reconstruire
+les périodes historiques complètes du monitoring.
+
+### Nouvelle évaluation pour TP5/TP6
+
+Cette version ne réutilise pas les chiffres du notebook comme métriques de déploiement.
+On réserve les séquences du **1er janvier 2024 au 29 mars 2025** comme « données nouvelles ».
+L'apprentissage et la sélection n'utilisent que les dates **avant le 2 novembre 2023** :
+60 jours d'embargo évitent le recouvrement des historiques avec la période nouvelle.
+Sur la période antérieure, le découpage train/validation/test reste groupé par mois,
+comme dans le projet original. Il n'est pas un backtest chronologique ; des historiques
+peuvent encore se recouvrir aux frontières de ces mois. Une validation temporelle purgée
+et géographique serait nécessaire avant tout usage réel.
+
+Résultats **recalculés** du modèle exporté (gradient boosting, sélection par PR-AUC validation) :
+
+| Indicateur | Test historique (26 233 séquences) | Période nouvelle (4 855 séquences) |
+| --- | ---: | ---: |
+| Part d'ignitions | 23,2 % | 85,5 % |
+| ROC-AUC | 0,666 | 0,815 |
+| PR-AUC | 0,362 | 0,951 |
+| Précision (seuil 0,44945) | 0,295 | 0,945 |
+| Rappel | 0,821 | 0,792 |
+
+**Ces colonnes ne prouvent pas une amélioration dans le temps.** Le jeu a changé de
+composition. Précision et PR-AUC dépendent de la prévalence ; la ROC-AUC est moins sensible
+à la prévalence seule, mais varie aussi si les distributions des positifs ou négatifs changent.
+Les trois groupes du modèle exporté ont une silhouette de 0,237 et une stabilité entre
+initialisations de 0,987. Leurs numéros n'ont pas de signification ordinale.
+

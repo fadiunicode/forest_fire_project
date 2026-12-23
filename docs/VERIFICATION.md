@@ -21,3 +21,10 @@ La copie propre locale utilise les mêmes versions verrouillées sur macOS. GitH
 exécute les contrôles sur Linux ; l'onglet Actions reste la source de vérité pour son état.
 
 Aucun test ne prouve une validité opérationnelle sur de vrais futurs incendies.
+
+## Complément : audit de la référence énergie
+
+Après lecture des arbres aux commits énergie `9a3391e` et `52043af` et nouvelle comparaison
+aux sujets : monitoring étendu à 46 entrées et proportion de NaN par colonne ; **39 tests
+réussis**, Ruff conforme, `monitoring --check` sans alerte bloquante. Les modèles et seuils
+n'ont pas changé. Voir `AUDIT_SUJET_TP5_TP6.md` pour la correspondance détaillée.

@@ -94,7 +94,7 @@ L'application affecte aussi une nouvelle situation à un profil à partir de ses
 Le TP6 surveille les tables et le comportement des modèles sur la période réservée.
 Une qualité invalide, une ROC-AUC sous 0,60, une stabilité ARI sous 0,60 ou un groupe sous
 2 % rendent le contrôle rouge. Ce sont des garde-fous pédagogiques, pas des seuils certifiés.
-La dérive Wasserstein est suivie sur dix variables climatiques. Au-dessus de 0,1, elle est
+La dérive Wasserstein est suivie sur les 46 entrées du classifieur. Au-dessus de 0,1, elle est
 signalée mais ne bloque pas : une différence peut venir de la saison ou de l'échantillonnage,
 pas d'une panne.
 Le workflow conserve les rapports pendant quatorze jours, même si le contrôle échoue.

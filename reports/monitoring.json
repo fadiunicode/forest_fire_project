@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-23T15:44:24.381579+00:00",
+  "genere_le": "2026-12-23T15:53:06.730202+00:00",
   "mode": "Fichier fixe : p\u00e9riode >= 2024 r\u00e9serv\u00e9e, jamais vue \u00e0 l'entra\u00eenement.",
   "seuils": {
     "roc_auc_min": 0.6,
@@ -11,12 +11,120 @@
     "reference": {
       "ok": true,
       "lignes": 5000,
-      "erreur": null
+      "erreur": null,
+      "taux_manquants": {
+        "latitude": 0.0,
+        "longitude": 0.0,
+        "date_ref": 0.0,
+        "ignition": 0.0,
+        "pr": 0.0,
+        "rmax": 0.0,
+        "rmin": 0.0,
+        "sph": 0.0,
+        "srad": 0.0,
+        "tmmn": 0.0,
+        "tmmx": 0.0,
+        "vs": 0.0,
+        "bi": 0.0,
+        "fm100": 0.0,
+        "fm1000": 0.0,
+        "erc": 0.0,
+        "etr": 0.0,
+        "pet": 0.0,
+        "vpd": 0.0,
+        "pr_moy7j": 0.0,
+        "rmax_moy7j": 0.0,
+        "rmin_moy7j": 0.0,
+        "sph_moy7j": 0.0,
+        "srad_moy7j": 0.0,
+        "tmmn_moy7j": 0.0,
+        "tmmx_moy7j": 0.0,
+        "vs_moy7j": 0.0,
+        "bi_moy7j": 0.0,
+        "fm100_moy7j": 0.0,
+        "fm1000_moy7j": 0.0,
+        "erc_moy7j": 0.0,
+        "etr_moy7j": 0.0,
+        "pet_moy7j": 0.0,
+        "vpd_moy7j": 0.0,
+        "pr_cumul7j": 0.0,
+        "pr_moy30j": 0.0,
+        "rmax_moy30j": 0.0,
+        "rmin_moy30j": 0.0,
+        "sph_moy30j": 0.0,
+        "srad_moy30j": 0.0,
+        "tmmn_moy30j": 0.0,
+        "tmmx_moy30j": 0.0,
+        "vs_moy30j": 0.0,
+        "bi_moy30j": 0.0,
+        "fm100_moy30j": 0.0,
+        "fm1000_moy30j": 0.0,
+        "erc_moy30j": 0.0,
+        "etr_moy30j": 0.0,
+        "pet_moy30j": 0.0,
+        "vpd_moy30j": 0.0,
+        "pr_cumul30j": 0.0,
+        "jours_secs_30j": 0.0
+      }
     },
     "nouveau": {
       "ok": true,
       "lignes": 4855,
-      "erreur": null
+      "erreur": null,
+      "taux_manquants": {
+        "latitude": 0.0,
+        "longitude": 0.0,
+        "date_ref": 0.0,
+        "ignition": 0.0,
+        "pr": 0.0,
+        "rmax": 0.0,
+        "rmin": 0.0,
+        "sph": 0.0,
+        "srad": 0.0,
+        "tmmn": 0.0,
+        "tmmx": 0.0,
+        "vs": 0.0,
+        "bi": 0.0,
+        "fm100": 0.0,
+        "fm1000": 0.0,
+        "erc": 0.0,
+        "etr": 0.0,
+        "pet": 0.0,
+        "vpd": 0.0,
+        "pr_moy7j": 0.0,
+        "rmax_moy7j": 0.0,
+        "rmin_moy7j": 0.0,
+        "sph_moy7j": 0.0,
+        "srad_moy7j": 0.0,
+        "tmmn_moy7j": 0.0,
+        "tmmx_moy7j": 0.0,
+        "vs_moy7j": 0.0,
+        "bi_moy7j": 0.0,
+        "fm100_moy7j": 0.0,
+        "fm1000_moy7j": 0.0,
+        "erc_moy7j": 0.0,
+        "etr_moy7j": 0.0,
+        "pet_moy7j": 0.0,
+        "vpd_moy7j": 0.0,
+        "pr_cumul7j": 0.0,
+        "pr_moy30j": 0.0,
+        "rmax_moy30j": 0.0,
+        "rmin_moy30j": 0.0,
+        "sph_moy30j": 0.0,
+        "srad_moy30j": 0.0,
+        "tmmn_moy30j": 0.0,
+        "tmmx_moy30j": 0.0,
+        "vs_moy30j": 0.0,
+        "bi_moy30j": 0.0,
+        "fm100_moy30j": 0.0,
+        "fm1000_moy30j": 0.0,
+        "erc_moy30j": 0.0,
+        "etr_moy30j": 0.0,
+        "pet_moy30j": 0.0,
+        "vpd_moy30j": 0.0,
+        "pr_cumul30j": 0.0,
+        "jours_secs_30j": 0.0
+      }
     }
   },
   "periodes": {
@@ -93,24 +201,62 @@
       "limites": "Score sur un jeu \u00e9chantillonn\u00e9, pas une probabilit\u00e9 r\u00e9elle de feu. M\u00e9t\u00e9o du jour de r\u00e9f\u00e9rence incluse : pas une pr\u00e9vision \u00e0 J-1."
     }
   },
+  "variables_surveillees": [
+    "pr",
+    "rmax",
+    "rmin",
+    "sph",
+    "srad",
+    "tmmn",
+    "tmmx",
+    "vs",
+    "bi",
+    "fm100",
+    "fm1000",
+    "erc",
+    "etr",
+    "pet",
+    "vpd",
+    "rmax_moy7j",
+    "rmin_moy7j",
+    "sph_moy7j",
+    "srad_moy7j",
+    "tmmn_moy7j",
+    "tmmx_moy7j",
+    "vs_moy7j",
+    "bi_moy7j",
+    "fm100_moy7j",
+    "fm1000_moy7j",
+    "erc_moy7j",
+    "etr_moy7j",
+    "pet_moy7j",
+    "vpd_moy7j",
+    "pr_cumul7j",
+    "rmax_moy30j",
+    "rmin_moy30j",
+    "sph_moy30j",
+    "srad_moy30j",
+    "tmmn_moy30j",
+    "tmmx_moy30j",
+    "vs_moy30j",
+    "bi_moy30j",
+    "fm100_moy30j",
+    "fm1000_moy30j",
+    "erc_moy30j",
+    "etr_moy30j",
+    "pet_moy30j",
+    "vpd_moy30j",
+    "pr_cumul30j",
+    "jours_secs_30j"
+  ],
   "derive": {
-    "pr_cumul7j": {
-      "score": 0.11118546568250663,
-      "seuil": 0.1,
-      "derive": true
-    },
-    "pr_cumul30j": {
-      "score": 0.09580757172514172,
+    "pr": {
+      "score": 0.02733049390520716,
       "seuil": 0.1,
       "derive": false
     },
-    "jours_secs_30j": {
-      "score": 0.1931497695318818,
-      "seuil": 0.1,
-      "derive": true
-    },
-    "tmmx": {
-      "score": 0.09831741593199213,
+    "rmax": {
+      "score": 0.05690512865324767,
       "seuil": 0.1,
       "derive": false
     },
@@ -119,13 +265,33 @@
       "seuil": 0.1,
       "derive": false
     },
-    "vpd": {
-      "score": 0.0797249611028701,
+    "sph": {
+      "score": 0.09715239183037316,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "srad": {
+      "score": 0.2006993298559199,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "tmmn": {
+      "score": 0.04942793581291767,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "tmmx": {
+      "score": 0.09831741593199213,
       "seuil": 0.1,
       "derive": false
     },
     "vs": {
       "score": 0.08027093892230638,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "bi": {
+      "score": 0.07467939753000558,
       "seuil": 0.1,
       "derive": false
     },
@@ -143,6 +309,176 @@
       "score": 0.06379984839832624,
       "seuil": 0.1,
       "derive": false
+    },
+    "etr": {
+      "score": 0.10645058839750048,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "pet": {
+      "score": 0.13810636995026937,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "vpd": {
+      "score": 0.0797249611028701,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "rmax_moy7j": {
+      "score": 0.046905646063897646,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "rmin_moy7j": {
+      "score": 0.06535579750827633,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "sph_moy7j": {
+      "score": 0.10143080917292961,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "srad_moy7j": {
+      "score": 0.2468248325898425,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "tmmn_moy7j": {
+      "score": 0.055916355696263305,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "tmmx_moy7j": {
+      "score": 0.13974157214141084,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "vs_moy7j": {
+      "score": 0.13967014193789673,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "bi_moy7j": {
+      "score": 0.0704658989397857,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "fm100_moy7j": {
+      "score": 0.04155340047210771,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "fm1000_moy7j": {
+      "score": 0.06414579184511679,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "erc_moy7j": {
+      "score": 0.06495258821364953,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "etr_moy7j": {
+      "score": 0.1797097950251342,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "pet_moy7j": {
+      "score": 0.20377262884145497,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "vpd_moy7j": {
+      "score": 0.12499818453901242,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "pr_cumul7j": {
+      "score": 0.11118546568250663,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "rmax_moy30j": {
+      "score": 0.06210541600955772,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "rmin_moy30j": {
+      "score": 0.11033315538427141,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "sph_moy30j": {
+      "score": 0.09030593260196564,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "srad_moy30j": {
+      "score": 0.2876186876000379,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "tmmn_moy30j": {
+      "score": 0.06611301037998765,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "tmmx_moy30j": {
+      "score": 0.1284488432520418,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "vs_moy30j": {
+      "score": 0.19561002959427828,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "bi_moy30j": {
+      "score": 0.10553300219849852,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "fm100_moy30j": {
+      "score": 0.07055280310946471,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "fm1000_moy30j": {
+      "score": 0.07492254497458328,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "erc_moy30j": {
+      "score": 0.087008466006012,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "etr_moy30j": {
+      "score": 0.21501602007816625,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "pet_moy30j": {
+      "score": 0.23485711465928874,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "vpd_moy30j": {
+      "score": 0.13037001748166618,
+      "seuil": 0.1,
+      "derive": true
+    },
+    "pr_cumul30j": {
+      "score": 0.09580757172514172,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "jours_secs_30j": {
+      "score": 0.1931497695318818,
+      "seuil": 0.1,
+      "derive": true
     }
   },
   "classification": {

@@ -33,23 +33,29 @@ REPORTS = RACINE / "reports"
 
 
 def qualite(df: pd.DataFrame) -> dict:
+    details = {
+        "taux_manquants": {c: float(df[c].isna().mean()) if len(df) else 1.0 for c in df.columns},
+    }
     try:
         valider_sequences(df)
-        return {"ok": not df.empty, "lignes": len(df), "erreur": None}
+        return {"ok": not df.empty, "lignes": len(df), "erreur": None, **details}
     except Exception as exc:
-        return {"ok": False, "lignes": len(df), "erreur": str(exc)[:1000]}
+        return {"ok": False, "lignes": len(df), "erreur": str(exc)[:1000], **details}
 
 
-def derive(reference, nouveau, chemin: Path):
+def variables_surveillees(classifieur) -> list[str]:
+    """Toutes les entrées réellement servies, plus celles du clustering, sans métadonnées."""
+    return list(dict.fromkeys([*classifieur.feature_names_in_, *VARIABLES_KMEANS]))
+
+
+def derive(reference, nouveau, chemin: Path, variables: list[str]):
     rapport = Report(
         [
-            DataDriftPreset(
-                columns=VARIABLES_KMEANS, method="wasserstein", threshold=DRIFT_THRESHOLD
-            ),
+            DataDriftPreset(columns=variables, method="wasserstein", threshold=DRIFT_THRESHOLD),
             DataSummaryPreset(),
         ]
     )
-    snapshot = rapport.run(nouveau[VARIABLES_KMEANS], reference[VARIABLES_KMEANS])
+    snapshot = rapport.run(nouveau[variables], reference[variables])
     snapshot.save_html(str(chemin))
     resultat = {}
     for mesure in snapshot.dict()["metrics"]:
@@ -126,7 +132,10 @@ def run(dossier: Path = MODELS, rapports: Path = REPORTS, now=None):
         classifieur, carte = charger_modele(NOM_CLASSIFIEUR, dossier)
         clustering, carte_cluster = charger_modele(NOM_CLUSTERING, dossier)
         resume["modeles"] = {"classification": carte, "clustering": carte_cluster}
-        resume["derive"] = derive(reference, nouveau, rapports / "monitoring.html")
+        resume["variables_surveillees"] = variables_surveillees(classifieur)
+        resume["derive"] = derive(
+            reference, nouveau, rapports / "monitoring.html", resume["variables_surveillees"]
+        )
         resume["classification"] = performance(
             nouveau, classifieur, float(carte["params"]["seuil"])
         )
@@ -155,6 +164,10 @@ def main():
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO)
     resume = run()
+    for nom in ("qualite", "periodes", "classification", "clustering"):
+        logging.info("%s: %s", nom, resume.get(nom))
+    for variable, resultat in resume.get("derive", {}).items():
+        logging.info("derive %s: %s", variable, resultat)
     for alerte in resume["alertes"]:
         logging.error("CHECK FAILED: %s", alerte)
     if args.check and resume["alertes"]:

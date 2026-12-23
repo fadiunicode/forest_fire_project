@@ -61,3 +61,22 @@ def test_cli_bloque_en_cas_alerte(monkeypatch):
     with pytest.raises(SystemExit) as exc:
         monitoring.main()
     assert exc.value.code == 1
+
+
+def test_derive_couvre_toutes_les_entrees_des_modeles():
+    from feux.export_models import charger_modele
+    from feux.monitoring import variables_surveillees
+    from feux.train import NOM_CLASSIFIEUR, VARIABLES_KMEANS
+
+    modele, _ = charger_modele(NOM_CLASSIFIEUR)
+    variables = variables_surveillees(modele)
+    assert len(variables) == 46
+    assert set(modele.feature_names_in_).issubset(variables)
+    assert set(VARIABLES_KMEANS).issubset(variables)
+    assert not {"latitude", "longitude", "date_ref", "ignition"}.intersection(variables)
+
+
+def test_qualite_mesure_les_manquants_par_colonne():
+    resultat = qualite(pd.DataFrame({"tmmx": [None, 20.0]}))
+    assert resultat["taux_manquants"]["tmmx"] == 0.5
+    assert not resultat["ok"]

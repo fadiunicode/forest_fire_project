@@ -105,8 +105,8 @@ La météo seule ne décrit ni foudre, ni causes humaines, ni végétation. L'é
 non-feux rend les scores non calibrés pour le monde réel. Les historiques peuvent se
 recouvrir entre mois du test interne. Aucune validation sur lieux entièrement nouveaux,
 aucun intervalle de confiance et aucun test opérationnel n'ont été établis.
-Le monitoring de dérive ne couvre que les dix variables climatiques ; étendre aux 46
-variables et aux scores de sortie serait une amélioration utile. La stabilité ARI n'est
+Le monitoring de dérive couvre les 46 variables du classifieur, incluant les dix du
+k-means ; surveiller aussi les distributions des scores de sortie serait utile. La stabilité ARI n'est
 pas la qualité métier d'une segmentation. Les seuils restent heuristiques.
 
 ## Usage de l'IA et traçabilité

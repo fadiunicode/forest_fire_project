@@ -126,6 +126,10 @@ Les tâches concernées et les prompts sont détaillés dans le rapport.
 
 ## TP5 — Application du projet commun
 
+Référence vérifiée : tes commits **TP5 done** (`9a3391e`) et **TP6 done** (`52043af`)
+dans `andriantsoa777/energy-pipeline`, ainsi que les deux sujets PDF.
+La comparaison point par point est dans [l’audit du sujet](docs/AUDIT_SUJET_TP5_TP6.md).
+
 ```bash
 uv sync --locked
 uv run streamlit run app/streamlit_app.py
@@ -210,7 +214,7 @@ uv run python -m feux.monitoring --check  # code 1 si un contrôle bloquant éch
 | ROC-AUC sur les données nouvelles réservées | < 0,60 | oui |
 | Stabilité du clustering réajusté sur la période nouvelle (ARI) | < 0,60 | oui |
 | Plus petit groupe affecté par le modèle exporté | < 2 % | oui |
-| Dérive des 10 entrées du k-means | Wasserstein normalisée > 0,1 | non |
+| Dérive des 46 entrées du classifieur (incluant les 10 du k-means) | Wasserstein normalisée > 0,1 | non |
 
 Les seuils sont des **garde-fous pédagogiques heuristiques**, définis avant l'exécution,
 pas des seuils métier validés. `models/reference.parquet` est un échantillon de 5 000
@@ -221,7 +225,8 @@ Le réajustement utilisé pour l'ARI **ne remplace jamais** le modèle exporté.
 Les comparaisons couvrent des périodes de composition différente : une dérive peut refléter
 la saison ou le plan d'échantillonnage, pas une panne. Le choix explicite de Wasserstein
 (distance croissante = plus de dérive) évite de confondre distance et p-value.
-La surveillance est partielle : les 10 variables climatiques, pas les 46 variables du classifieur.
+La dérive couvre les 46 entrées du classifieur, dont les 10 entrées du k-means.
+Le JSON détaille aussi la proportion de valeurs manquantes de chaque colonne.
 
 Le fichier est fixe : pas de contrôle d'âge artificiel à 72 h ni de jours « manquants »
 sur des séquences tirées au hasard. Les dates des modèles sont affichées. Le sujet autorise

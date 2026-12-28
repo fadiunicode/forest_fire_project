@@ -28,3 +28,13 @@ Après lecture des arbres aux commits énergie `9a3391e` et `52043af` et nouvell
 aux sujets : monitoring étendu à 46 entrées et proportion de NaN par colonne ; **39 tests
 réussis**, Ruff conforme, `monitoring --check` sans alerte bloquante. Les modèles et seuils
 n'ont pas changé. Voir `AUDIT_SUJET_TP5_TP6.md` pour la correspondance détaillée.
+
+## Présentation du projet complet — 28 décembre 2026
+
+La nouvelle présentation de huit slides couvre l'exploration, les variables, le protocole,
+les cinq modèles (dont GRU/CNN), le k-means et SHAP, puis le pipeline, MLflow, l'application
+et le monitoring. Le plan totalise 600 secondes. Les résultats initiaux et ceux du modèle
+servi sont distingués ; aucun modèle n'a été réentraîné pour refaire les slides.
+Le manifeste est comparé aux CSV d'origine et le tableau natif du PowerPoint au manifeste.
+Les textes et tableaux restent éditables et les huit slides ont leurs notes orateur.
+Les deux formats remplacent les copies de Téléchargements après archivage des précédentes.

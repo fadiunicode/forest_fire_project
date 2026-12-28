@@ -245,3 +245,12 @@ une boîte d'équipe ou un canal d'alerte, à configurer avec son accord.
 
 Les réponses au sujet, la correspondance des livrables et la procédure d'incident sont dans
 [`docs/TP5_TP6.md`](docs/TP5_TP6.md). La présentation de 10 minutes est dans `presentation/`.
+
+## Présentation du projet complet — 10 minutes
+
+Le support dans `presentation/` couvre **tout le projet**, pas uniquement TP5/TP6 :
+exploration et biais du jeu, préparation et protocole, régression/forêt/gradient boosting,
+GRU et CNN, k-means et SHAP, puis pipeline reproductible, MLflow, application et monitoring.
+Les résultats initiaux (`modeles/`, test de 29 714 séquences) sont explicitement distingués
+du modèle servi (`models/`, test de 26 233 séquences). Le plan chronométré et les sources sont
+versionnés dans `presentation/projet_complet.json` et `presentation/NOTES_ORAL_10_MIN.md`.

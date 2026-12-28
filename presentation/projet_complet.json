@@ -1,0 +1,169 @@
+{
+  "titre": "Présentation Processus Data",
+  "perimetre": "Projet complet : Fouille de données et Processus Data",
+  "duree_secondes": 600,
+  "slides": [
+    {
+      "numero": 1,
+      "titre": "Objectifs du projet",
+      "duree_secondes": 45,
+      "themes": [
+        "problématique",
+        "classification",
+        "clustering"
+      ]
+    },
+    {
+      "numero": 2,
+      "titre": "Les données et leurs biais",
+      "duree_secondes": 85,
+      "themes": [
+        "données",
+        "nettoyage",
+        "exploration"
+      ]
+    },
+    {
+      "numero": 3,
+      "titre": "Variables et protocole d’évaluation",
+      "duree_secondes": 80,
+      "themes": [
+        "features",
+        "validation",
+        "deep learning"
+      ]
+    },
+    {
+      "numero": 4,
+      "titre": "Comparaison des modèles",
+      "duree_secondes": 110,
+      "themes": [
+        "classification",
+        "GRU",
+        "CNN",
+        "résultats"
+      ]
+    },
+    {
+      "numero": 5,
+      "titre": "Profils météo et interprétation",
+      "duree_secondes": 80,
+      "themes": [
+        "k-means",
+        "SHAP",
+        "interprétation"
+      ]
+    },
+    {
+      "numero": 6,
+      "titre": "Un pipeline reproductible",
+      "duree_secondes": 80,
+      "themes": [
+        "TP0",
+        "TP1",
+        "TP2",
+        "TP3",
+        "TP4",
+        "CI",
+        "MLflow"
+      ]
+    },
+    {
+      "numero": 7,
+      "titre": "Application et surveillance",
+      "duree_secondes": 70,
+      "themes": [
+        "TP5",
+        "TP6",
+        "application",
+        "monitoring"
+      ]
+    },
+    {
+      "numero": 8,
+      "titre": "Bilan et limites",
+      "duree_secondes": 50,
+      "themes": [
+        "limites",
+        "perspectives"
+      ]
+    }
+  ],
+  "comparaison_initiale": {
+    "test_sequences": 29714,
+    "mois_test": 27,
+    "part_ignition_test": 0.229,
+    "baseline_f1": 0.373,
+    "modeles": [
+      {
+        "modele": "Régression logistique",
+        "roc_auc": 0.635,
+        "pr_auc": 0.336,
+        "f1": 0.41,
+        "source": "modeles/resultats_finaux_mois.csv"
+      },
+      {
+        "modele": "Forêt aléatoire",
+        "roc_auc": 0.652,
+        "pr_auc": 0.359,
+        "f1": 0.418,
+        "source": "modeles/resultats_finaux_mois.csv"
+      },
+      {
+        "modele": "Gradient boosting",
+        "roc_auc": 0.653,
+        "pr_auc": 0.361,
+        "f1": 0.418,
+        "source": "modeles/resultats_finaux_mois.csv"
+      },
+      {
+        "modele": "GRU",
+        "roc_auc": 0.673,
+        "pr_auc": 0.383,
+        "f1": 0.432,
+        "source": "modeles/resultats_dl_gru_mois.csv"
+      },
+      {
+        "modele": "CNN",
+        "roc_auc": 0.684,
+        "pr_auc": 0.415,
+        "f1": 0.435,
+        "source": "modeles/resultats_dl_cnn_mois.csv"
+      }
+    ],
+    "top5_gradient_boosting": 0.47
+  },
+  "version_servie": {
+    "source": "models/ignition-classifieur.json",
+    "test_sequences": 26233,
+    "protocole_distinct": true
+  },
+  "notebook": "notebooks/projet_feux_foret_groupe7.ipynb",
+  "sources_notebook": {
+    "exploration": 19,
+    "shap": 49,
+    "profils_climatiques": 59,
+    "validation": 35,
+    "deep_learning": 67
+  },
+  "profils_initiaux": [
+    {
+      "nom": "Frais et humide",
+      "temperature_c": 15.2,
+      "pluie30j_mm": 103.58,
+      "part_ignition": 0.15
+    },
+    {
+      "nom": "Intermédiaire",
+      "temperature_c": 21.69,
+      "pluie30j_mm": 36.07,
+      "part_ignition": 0.311
+    },
+    {
+      "nom": "Chaud et sec",
+      "temperature_c": 30.28,
+      "pluie30j_mm": 7.73,
+      "part_ignition": 0.336
+    }
+  ]
+}
